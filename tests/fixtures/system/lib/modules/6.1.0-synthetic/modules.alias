@@ -1,0 +1,5 @@
+# synthetic alias file
+alias pci:v00008086d000051F0sv*sd*bc*sc*i* iwlwifi
+alias pci:v000010DEd*sv*sd*bc03sc00i00* nouveau
+alias pci:v000010ECd00008168sv*sd*bc*sc*i* r8169
+alias usb:v0BDAp8153d*dc*dsc*dp*ic*isc*ip*in* r8152
