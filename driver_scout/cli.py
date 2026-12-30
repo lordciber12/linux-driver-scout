@@ -5,7 +5,7 @@ import os
 import sys
 from typing import Dict, List, Optional
 
-from . import __version__, collectors, matcher, plan, recommend, report_html
+from . import __version__, collectors, matcher, plan, recommend, report_html, safe_exec
 from .model import Finding
 from .redact import REDACTED, redact_text  # noqa: F401  (re-exported)
 
@@ -95,6 +95,12 @@ def build_parser() -> argparse.ArgumentParser:
     scan_p.add_argument("--include-serials", action="store_true",
                         help="do not redact serial numbers")
     scan_p.add_argument("--html", metavar="FILE", help="also write a self-contained HTML report")
+    gui_p = sub.add_parser("gui", help="open the read-only desktop viewer (needs tkinter and a display)")
+    gui_p.add_argument("--root", default="/", help="filesystem root to read (default /)")
+    gui_p.add_argument("--dmesg", help="text file with kernel log")
+    gui_p.add_argument("--family", choices=recommend.FAMILIES,
+                       help="distro family to use instead of detecting it")
+    sub.add_parser("selftest", help="check the packaged data and the command allow-list")
     plan_p = sub.add_parser("plan", help="print a text-only action plan for one device")
     plan_p.add_argument("device_id", help="PCI/USB address (0000:01:00.0, 1-2), "
                         "vendor:device (10de:1c82), or a system-level entry id (fwupd-lvfs)")
@@ -160,11 +166,37 @@ def _plan_command(args: argparse.Namespace) -> int:
     return 0
 
 
+def selftest() -> int:
+    """Check the packaged data loads and the allow-list rejects forbidden commands."""
+    problems = []
+    entries = []
+    try:
+        entries = recommend.load_entries()
+        problems += recommend.validate_entries(entries)
+        if not entries:
+            problems.append("knowledge base is empty")
+    except Exception as exc:  # the point of a self-test is to report any failure
+        problems.append("cannot load recommendations.json: %s" % exc)
+    problems += safe_exec.self_check()
+    if problems:
+        for problem in problems:
+            print("selftest FAILED: %s" % problem, file=sys.stderr)
+        return 1
+    print("selftest ok: Driver Scout %s, %d knowledge-base entries, allow-list rejects "
+          "forbidden commands." % (__version__, len(entries)))
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
     if args.command == "plan":
         return _plan_command(args)
+    if args.command == "gui":
+        from . import gui
+        return gui.run_gui(args.root, args.dmesg, args.family)
+    if args.command == "selftest":
+        return selftest()
     if args.command != "scan":
         parser.print_help()
         return 2

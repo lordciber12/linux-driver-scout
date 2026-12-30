@@ -7,6 +7,7 @@ inferred facts that the matcher produces. Nothing here installs anything.
 import fnmatch
 import json
 import os
+import pkgutil
 import re
 from dataclasses import asdict, dataclass, field
 from typing import Callable, Dict, List, Optional
@@ -39,8 +40,12 @@ def host_allowed(url: str) -> bool:
 
 
 def load_entries(path: Optional[str] = None) -> List[dict]:
-    with open(path or DATA_FILE, "r", encoding="utf-8") as handle:
-        return json.load(handle)["entries"]
+    if path:
+        with open(path, "r", encoding="utf-8") as handle:
+            return json.load(handle)["entries"]
+    # pkgutil also works when the package runs from a .pyz (zip) archive.
+    raw = pkgutil.get_data("driver_scout", "data/recommendations.json")
+    return json.loads(raw.decode("utf-8"))["entries"]
 
 
 def validate_entries(entries: List[dict]) -> List[str]:

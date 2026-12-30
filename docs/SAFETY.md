@@ -64,3 +64,11 @@ Therefore:
   (only `apt-cache` existed in the sandbox, with an empty cache).
 - Scans were run against synthetic fixtures and the sandbox's own `/sys`, which
   listed no devices.
+
+## The desktop viewer (`gui`)
+
+`driver_scout/gui.py` imports no process or network module (a test checks the
+source). It shows the same data as the report. The action plan opens behind a
+consent screen ("I understand, show me the commands"); its Copy buttons only
+put text on the clipboard. Nothing is run by the window. If `tkinter` or a
+display is missing, it prints a message and suggests `scan --html report.html`.

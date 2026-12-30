@@ -101,3 +101,24 @@ def run(argv: Sequence[str], timeout: float = DEFAULT_TIMEOUT) -> Result:
     except OSError as exc:
         return Result(argv, None, "", str(exc), found=False)
     return Result(argv, done.returncode, done.stdout[:MAX_OUTPUT], done.stderr[:MAX_OUTPUT])
+
+
+def self_check() -> List[str]:
+    """Return problems found when probing the allow-list (empty list = fine).
+
+    Forbidden commands and malformed arguments must be rejected; a plain
+    read-only command must be accepted. Nothing is executed.
+    """
+    problems = []
+    for argv in (["sudo", "ls"], ["pkexec", "ls"], ["rm", "-rf", "/"], ["lspci", "--evil"],
+                 ["apt-cache", "policy", "-o"], "uname -r"):
+        try:
+            validate(argv)
+            problems.append("allow-list accepted a forbidden request: %s" % (argv,))
+        except SafeExecError:
+            pass
+    try:
+        validate(["uname", "-r"])
+    except SafeExecError:
+        problems.append("allow-list rejected a read-only command: uname -r")
+    return problems
