@@ -1,0 +1,728 @@
+{
+  "schema": 1,
+  "note": "Small, conservative knowledge base. Only official distribution or vendor sources. Not tested on real hardware.",
+  "entries": [
+    {
+      "id": "nvidia-proprietary",
+      "title": "NVIDIA proprietary GPU driver (optional alternative to nouveau)",
+      "scope": "device",
+      "fallback": false,
+      "match": {
+        "pci": [
+          "10de:*"
+        ],
+        "class_prefix": [
+          "03"
+        ]
+      },
+      "skip_if_bound": [
+        "nvidia"
+      ],
+      "packages": {
+        "debian": [
+          "nvidia-driver",
+          "firmware-misc-nonfree"
+        ],
+        "ubuntu": [
+          "nvidia-driver-<N>"
+        ],
+        "fedora": null,
+        "arch": [
+          "nvidia"
+        ],
+        "opensuse": null
+      },
+      "install_commands": {
+        "ubuntu": [
+          "ubuntu-drivers install"
+        ]
+      },
+      "source_url": "https://www.nvidia.com/en-us/drivers/unix/",
+      "source_kind": "vendor",
+      "sources": {
+        "ubuntu": {
+          "url": "https://ubuntu.com/server/docs/nvidia-drivers-installation",
+          "kind": "distro"
+        },
+        "debian": {
+          "url": "https://wiki.debian.org/NvidiaGraphicsDrivers",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://www.nvidia.com/en-us/drivers/unix/",
+          "kind": "vendor"
+        },
+        "arch": {
+          "url": "https://wiki.archlinux.org/title/NVIDIA",
+          "kind": "distro"
+        },
+        "opensuse": {
+          "url": "https://en.opensuse.org/SDB:NVIDIA_drivers",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "The open-source driver already bound to this GPU may be enough; the proprietary driver is optional.",
+        "Which driver branch supports your GPU depends on the GPU generation; read the source page before installing."
+      ],
+      "family_caveats": {
+        "ubuntu": [
+          "Run `ubuntu-drivers devices` (read-only) to see which nvidia-driver-<N> package Ubuntu recommends for this GPU. The package comes from Ubuntu's own repositories."
+        ],
+        "debian": [
+          "nvidia-driver is in the non-free component of the Debian archive; enabling it is a manual APT sources change."
+        ],
+        "fedora": [
+          "No official Fedora package known: Fedora ships only the open-source nouveau driver in its own repositories. Third-party repositories exist but are not recommended by Driver Scout. See NVIDIA's own page for the vendor installer."
+        ],
+        "arch": [
+          "Arch also ships nvidia-open in extra (for Turing and newer GPUs); read the Arch wiki page to choose between them. Custom kernels need the matching -dkms package and headers."
+        ],
+        "opensuse": [
+          "No package in the openSUSE distribution repositories is known to Driver Scout. NVIDIA publishes its own repository for openSUSE (see the openSUSE page); that is a vendor repository, not a distribution one, so no command is offered here."
+        ]
+      },
+      "risks": [
+        "secure_boot",
+        "dkms",
+        "reboot",
+        "display"
+      ],
+      "modules": [
+        "nvidia_drm",
+        "nvidia_modeset",
+        "nvidia_uvm",
+        "nvidia"
+      ],
+      "tested": false
+    },
+    {
+      "id": "broadcom-wl",
+      "title": "Broadcom proprietary Wi-Fi driver (wl) for older Broadcom chips",
+      "scope": "device",
+      "fallback": false,
+      "match": {
+        "pci": [
+          "14e4:4331",
+          "14e4:4353",
+          "14e4:4357",
+          "14e4:4358",
+          "14e4:4359",
+          "14e4:43a0",
+          "14e4:43b1"
+        ],
+        "class_prefix": [
+          "02"
+        ]
+      },
+      "statuses": [
+        "no_driver",
+        "module_available_not_loaded",
+        "firmware_missing",
+        "unknown"
+      ],
+      "skip_if_bound": [
+        "wl"
+      ],
+      "packages": {
+        "debian": [
+          "broadcom-sta-dkms"
+        ],
+        "ubuntu": [
+          "bcmwl-kernel-source"
+        ],
+        "fedora": null,
+        "arch": null,
+        "opensuse": null
+      },
+      "source_url": "https://wiki.debian.org/wl",
+      "source_kind": "distro",
+      "sources": {
+        "debian": {
+          "url": "https://wiki.debian.org/wl",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://help.ubuntu.com/community/WifiDocs/Driver/bcm43xx",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "Only the PCI IDs in the knowledge base are matched; confirm your chip on the source page.",
+        "Some of these chips also have free in-kernel drivers (b43, brcmsmac, brcmfmac) that may be preferable."
+      ],
+      "family_caveats": {
+        "debian": [
+          "broadcom-sta-dkms is in the non-free component; it is built with DKMS against your kernel headers."
+        ],
+        "ubuntu": [
+          "bcmwl-kernel-source is in Ubuntu's restricted component; it is built with DKMS against your kernel headers."
+        ],
+        "fedora": [
+          "No official Fedora package known."
+        ],
+        "arch": [
+          "No official Arch package known."
+        ],
+        "opensuse": [
+          "No official openSUSE package known."
+        ]
+      },
+      "risks": [
+        "secure_boot",
+        "dkms",
+        "reboot",
+        "network_loss"
+      ],
+      "modules": [
+        "wl"
+      ],
+      "tested": false
+    },
+    {
+      "id": "firmware-iwlwifi",
+      "title": "Intel Wi-Fi firmware (iwlwifi)",
+      "scope": "device",
+      "fallback": false,
+      "match": {
+        "firmware": [
+          "^iwlwifi-.*\\.ucode$"
+        ]
+      },
+      "packages": {
+        "debian": [
+          "firmware-iwlwifi"
+        ],
+        "ubuntu": [
+          "linux-firmware"
+        ],
+        "fedora": [
+          "linux-firmware"
+        ],
+        "arch": [
+          "linux-firmware"
+        ],
+        "opensuse": [
+          "kernel-firmware"
+        ]
+      },
+      "source_url": "https://packages.debian.org/firmware-linux",
+      "source_kind": "distro",
+      "sources": {
+        "debian": {
+          "url": "https://packages.debian.org/firmware-iwlwifi",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://packages.ubuntu.com/linux-firmware",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://packages.fedoraproject.org/pkgs/linux-firmware/linux-firmware/",
+          "kind": "distro"
+        },
+        "arch": {
+          "url": "https://archlinux.org/packages/core/any/linux-firmware/",
+          "kind": "distro"
+        },
+        "opensuse": {
+          "url": "https://software.opensuse.org/package/kernel-firmware",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "Firmware packages are updated often and may be split into sub-packages; check the package page for your release.",
+        "A firmware file missing from the package means the package is too old or does not ship it; Driver Scout cannot tell which."
+      ],
+      "family_caveats": {
+        "debian": [
+          "Debian: needs the non-free-firmware component (Debian 12 and later; non-free on Debian 11) to be enabled in the APT sources. Editing the sources is a manual step Driver Scout never does."
+        ]
+      },
+      "risks": [
+        "reboot"
+      ],
+      "modules": [],
+      "tested": false
+    },
+    {
+      "id": "firmware-realtek",
+      "title": "Realtek network and Bluetooth firmware",
+      "scope": "device",
+      "fallback": false,
+      "match": {
+        "firmware": [
+          "^(rtl_nic|rtl_bt|rtlwifi|rtw88|rtw89)/.+"
+        ]
+      },
+      "packages": {
+        "debian": [
+          "firmware-realtek"
+        ],
+        "ubuntu": [
+          "linux-firmware"
+        ],
+        "fedora": [
+          "linux-firmware"
+        ],
+        "arch": [
+          "linux-firmware"
+        ],
+        "opensuse": [
+          "kernel-firmware"
+        ]
+      },
+      "source_url": "https://packages.debian.org/firmware-linux",
+      "source_kind": "distro",
+      "sources": {
+        "debian": {
+          "url": "https://packages.debian.org/firmware-realtek",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://packages.ubuntu.com/linux-firmware",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://packages.fedoraproject.org/pkgs/linux-firmware/linux-firmware/",
+          "kind": "distro"
+        },
+        "arch": {
+          "url": "https://archlinux.org/packages/core/any/linux-firmware/",
+          "kind": "distro"
+        },
+        "opensuse": {
+          "url": "https://software.opensuse.org/package/kernel-firmware",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "Firmware packages are updated often and may be split into sub-packages; check the package page for your release.",
+        "A firmware file missing from the package means the package is too old or does not ship it; Driver Scout cannot tell which."
+      ],
+      "family_caveats": {
+        "debian": [
+          "Debian: needs the non-free-firmware component (Debian 12 and later; non-free on Debian 11) to be enabled in the APT sources. Editing the sources is a manual step Driver Scout never does."
+        ]
+      },
+      "risks": [
+        "reboot"
+      ],
+      "modules": [],
+      "tested": false
+    },
+    {
+      "id": "firmware-atheros",
+      "title": "Qualcomm Atheros Wi-Fi firmware",
+      "scope": "device",
+      "fallback": false,
+      "match": {
+        "firmware": [
+          "^htc_(7010|9271)\\.fw$",
+          "^(ath9k_htc|ath10k|ath11k|ath12k)/.+"
+        ]
+      },
+      "packages": {
+        "debian": [
+          "firmware-atheros"
+        ],
+        "ubuntu": [
+          "linux-firmware"
+        ],
+        "fedora": [
+          "linux-firmware"
+        ],
+        "arch": [
+          "linux-firmware"
+        ],
+        "opensuse": [
+          "kernel-firmware"
+        ]
+      },
+      "source_url": "https://packages.debian.org/firmware-linux",
+      "source_kind": "distro",
+      "sources": {
+        "debian": {
+          "url": "https://packages.debian.org/firmware-atheros",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://packages.ubuntu.com/linux-firmware",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://packages.fedoraproject.org/pkgs/linux-firmware/linux-firmware/",
+          "kind": "distro"
+        },
+        "arch": {
+          "url": "https://archlinux.org/packages/core/any/linux-firmware/",
+          "kind": "distro"
+        },
+        "opensuse": {
+          "url": "https://software.opensuse.org/package/kernel-firmware",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "Firmware packages are updated often and may be split into sub-packages; check the package page for your release.",
+        "A firmware file missing from the package means the package is too old or does not ship it; Driver Scout cannot tell which."
+      ],
+      "family_caveats": {
+        "debian": [
+          "Debian: needs the non-free-firmware component (Debian 12 and later; non-free on Debian 11) to be enabled in the APT sources. Editing the sources is a manual step Driver Scout never does."
+        ]
+      },
+      "risks": [
+        "reboot"
+      ],
+      "modules": [],
+      "tested": false
+    },
+    {
+      "id": "firmware-amdgpu",
+      "title": "AMD GPU firmware (amdgpu)",
+      "scope": "device",
+      "fallback": false,
+      "match": {
+        "firmware": [
+          "^amdgpu/.+"
+        ]
+      },
+      "packages": {
+        "debian": [
+          "firmware-amd-graphics"
+        ],
+        "ubuntu": [
+          "linux-firmware"
+        ],
+        "fedora": [
+          "linux-firmware"
+        ],
+        "arch": [
+          "linux-firmware"
+        ],
+        "opensuse": [
+          "kernel-firmware"
+        ]
+      },
+      "source_url": "https://packages.debian.org/firmware-linux",
+      "source_kind": "distro",
+      "sources": {
+        "debian": {
+          "url": "https://packages.debian.org/firmware-amd-graphics",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://packages.ubuntu.com/linux-firmware",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://packages.fedoraproject.org/pkgs/linux-firmware/linux-firmware/",
+          "kind": "distro"
+        },
+        "arch": {
+          "url": "https://archlinux.org/packages/core/any/linux-firmware/",
+          "kind": "distro"
+        },
+        "opensuse": {
+          "url": "https://software.opensuse.org/package/kernel-firmware",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "Firmware packages are updated often and may be split into sub-packages; check the package page for your release.",
+        "A firmware file missing from the package means the package is too old or does not ship it; Driver Scout cannot tell which."
+      ],
+      "family_caveats": {
+        "debian": [
+          "Debian: needs the non-free-firmware component (Debian 12 and later; non-free on Debian 11) to be enabled in the APT sources. Editing the sources is a manual step Driver Scout never does."
+        ]
+      },
+      "risks": [
+        "reboot"
+      ],
+      "modules": [],
+      "tested": false
+    },
+    {
+      "id": "firmware-misc-nonfree",
+      "title": "Intel graphics and other miscellaneous firmware",
+      "scope": "device",
+      "fallback": false,
+      "match": {
+        "firmware": [
+          "^(i915|mediatek)/.+"
+        ]
+      },
+      "packages": {
+        "debian": [
+          "firmware-misc-nonfree"
+        ],
+        "ubuntu": [
+          "linux-firmware"
+        ],
+        "fedora": [
+          "linux-firmware"
+        ],
+        "arch": [
+          "linux-firmware"
+        ],
+        "opensuse": [
+          "kernel-firmware"
+        ]
+      },
+      "source_url": "https://packages.debian.org/firmware-linux",
+      "source_kind": "distro",
+      "sources": {
+        "debian": {
+          "url": "https://packages.debian.org/firmware-misc-nonfree",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://packages.ubuntu.com/linux-firmware",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://packages.fedoraproject.org/pkgs/linux-firmware/linux-firmware/",
+          "kind": "distro"
+        },
+        "arch": {
+          "url": "https://archlinux.org/packages/core/any/linux-firmware/",
+          "kind": "distro"
+        },
+        "opensuse": {
+          "url": "https://software.opensuse.org/package/kernel-firmware",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "Firmware packages are updated often and may be split into sub-packages; check the package page for your release.",
+        "A firmware file missing from the package means the package is too old or does not ship it; Driver Scout cannot tell which.",
+        "Package contents differ between releases; check the package page to confirm that it ships the file."
+      ],
+      "family_caveats": {
+        "debian": [
+          "Debian: needs the non-free-firmware component (Debian 12 and later; non-free on Debian 11) to be enabled in the APT sources. Editing the sources is a manual step Driver Scout never does."
+        ]
+      },
+      "risks": [
+        "reboot"
+      ],
+      "modules": [],
+      "tested": false
+    },
+    {
+      "id": "linux-firmware",
+      "title": "Generic Linux firmware package (fallback when no more specific entry matches)",
+      "scope": "device",
+      "fallback": true,
+      "match": {
+        "firmware": [
+          "^.+$"
+        ]
+      },
+      "packages": {
+        "debian": [
+          "firmware-linux"
+        ],
+        "ubuntu": [
+          "linux-firmware"
+        ],
+        "fedora": [
+          "linux-firmware"
+        ],
+        "arch": [
+          "linux-firmware"
+        ],
+        "opensuse": [
+          "kernel-firmware"
+        ]
+      },
+      "source_url": "https://packages.debian.org/firmware-linux",
+      "source_kind": "distro",
+      "sources": {
+        "debian": {
+          "url": "https://packages.debian.org/firmware-linux",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://packages.ubuntu.com/linux-firmware",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://packages.fedoraproject.org/pkgs/linux-firmware/linux-firmware/",
+          "kind": "distro"
+        },
+        "arch": {
+          "url": "https://archlinux.org/packages/core/any/linux-firmware/",
+          "kind": "distro"
+        },
+        "opensuse": {
+          "url": "https://software.opensuse.org/package/kernel-firmware",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "Firmware packages are updated often and may be split into sub-packages; check the package page for your release.",
+        "A firmware file missing from the package means the package is too old or does not ship it; Driver Scout cannot tell which."
+      ],
+      "family_caveats": {
+        "debian": [
+          "Debian: needs the non-free-firmware component (Debian 12 and later; non-free on Debian 11) to be enabled in the APT sources. Editing the sources is a manual step Driver Scout never does."
+        ]
+      },
+      "risks": [
+        "reboot"
+      ],
+      "modules": [],
+      "tested": false
+    },
+    {
+      "id": "sof-firmware",
+      "title": "Sound Open Firmware (SOF) audio firmware",
+      "scope": "device",
+      "fallback": false,
+      "match": {
+        "firmware": [
+          "^intel/sof(-tplg|-ipc4)?/.+"
+        ],
+        "driver": [
+          "snd_sof*",
+          "snd_soc_sof*",
+          "sof-audio-*"
+        ]
+      },
+      "statuses": [
+        "firmware_missing"
+      ],
+      "packages": {
+        "debian": [
+          "firmware-sof-signed"
+        ],
+        "ubuntu": [
+          "linux-firmware"
+        ],
+        "fedora": [
+          "alsa-sof-firmware"
+        ],
+        "arch": [
+          "sof-firmware"
+        ],
+        "opensuse": null
+      },
+      "source_url": "https://packages.debian.org/firmware-sof-signed",
+      "source_kind": "distro",
+      "sources": {
+        "debian": {
+          "url": "https://packages.debian.org/firmware-sof-signed",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://packages.ubuntu.com/linux-firmware",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://packages.fedoraproject.org/pkgs/alsa-sof-firmware/alsa-sof-firmware/",
+          "kind": "distro"
+        },
+        "arch": {
+          "url": "https://archlinux.org/packages/extra/any/sof-firmware/",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "The SOF firmware version must match what your kernel expects."
+      ],
+      "family_caveats": {
+        "debian": [
+          "Debian: needs the non-free-firmware component (Debian 12 and later; non-free on Debian 11) to be enabled in the APT sources. Editing the sources is a manual step Driver Scout never does."
+        ],
+        "ubuntu": [
+          "Ubuntu ships SOF files inside linux-firmware, which is normally installed already; updating it is the suggestion."
+        ],
+        "opensuse": [
+          "No official openSUSE package known to Driver Scout for SOF; kernel-firmware may already contain it."
+        ]
+      },
+      "risks": [
+        "reboot"
+      ],
+      "modules": [],
+      "tested": false
+    },
+    {
+      "id": "fwupd-lvfs",
+      "title": "Firmware updates through fwupd and the LVFS",
+      "scope": "system",
+      "fallback": false,
+      "match": {},
+      "packages": {
+        "debian": [
+          "fwupd"
+        ],
+        "ubuntu": [
+          "fwupd"
+        ],
+        "fedora": [
+          "fwupd"
+        ],
+        "arch": [
+          "fwupd"
+        ],
+        "opensuse": [
+          "fwupd"
+        ]
+      },
+      "read_only_checks": [
+        "fwupdmgr get-devices",
+        "fwupdmgr get-updates"
+      ],
+      "source_url": "https://fwupd.org/",
+      "source_kind": "vendor",
+      "sources": {
+        "debian": {
+          "url": "https://packages.debian.org/fwupd",
+          "kind": "distro"
+        },
+        "ubuntu": {
+          "url": "https://packages.ubuntu.com/fwupd",
+          "kind": "distro"
+        },
+        "fedora": {
+          "url": "https://packages.fedoraproject.org/pkgs/fwupd/fwupd/",
+          "kind": "distro"
+        },
+        "arch": {
+          "url": "https://archlinux.org/packages/extra/x86_64/fwupd/",
+          "kind": "distro"
+        },
+        "opensuse": {
+          "url": "https://software.opensuse.org/package/fwupd",
+          "kind": "distro"
+        }
+      },
+      "last_reviewed": "2026-12-30",
+      "caveats": [
+        "fwupd updates device firmware (BIOS/UEFI, SSDs, docks and so on); it is not a general driver installer.",
+        "Only devices whose vendor publishes to the LVFS are covered.",
+        "`fwupdmgr get-updates` may offer to refresh metadata from the LVFS over the network; Driver Scout never runs it for you.",
+        "Applying a firmware update is a risky operation; read what fwupd says first."
+      ],
+      "risks": [
+        "reboot",
+        "firmware_update"
+      ],
+      "modules": [],
+      "tested": false
+    }
+  ]
+}

@@ -61,6 +61,38 @@ class CliTests(unittest.TestCase):
         self.assertEqual(code, 2)
         self.assertIn("error", err)
 
+    def test_recommendations_section_is_separate(self):
+        code, out, _ = run(["scan", "--root", self.root, "--dmesg", helpers.DMESG,
+                            "--family", "debian"])
+        head, _, tail = out.partition("RECOMMENDATIONS")
+        self.assertIn("recommendation, not a guarantee", tail)
+        self.assertIn("firmware-iwlwifi", tail)
+        self.assertNotIn("firmware-iwlwifi", head)
+        self.assertIn("Nothing is executed", tail)
+
+    def test_unrecognised_distro_suggests_no_packages(self):
+        _, out, _ = run(["scan", "--root", self.root])
+        self.assertIn("not recognised", out)
+        self.assertNotIn("official Debian", out)
+
+    def test_lookup_runs_only_through_safe_exec(self):
+        from unittest import mock
+        from driver_scout import safe_exec
+        seen = []
+
+        def fake_run(argv, timeout=15.0):
+            safe_exec.validate(argv)
+            seen.append(argv)
+            return safe_exec.Result(argv, 1, "", "")
+
+        with mock.patch.object(safe_exec, "run", fake_run):
+            code, out, _ = run(["scan", "--json", "--root", self.root, "--family", "arch",
+                                "--lookup"])
+        self.assertEqual(code, 0)
+        self.assertTrue(seen)
+        self.assertTrue(all(a[:2] == ["pacman", "-Si"] for a in seen))
+        self.assertIn("lookups", out)
+
     def test_empty_root_ok(self):
         import tempfile
         with tempfile.TemporaryDirectory() as empty:

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-driver-scout"
+version = "0.1.0"
+description = "Read-only Linux hardware and driver inventory with evidence (standard library only)."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Anthony Atencio / Elementx Corporation" }]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Environment :: Console",
+]
+
+[project.urls]
+Homepage = "https://github.com/lordciber12/linux-driver-scout"
+
+[project.scripts]
+driver-scout = "driver_scout.cli:main"
+
+[tool.setuptools]
+packages = ["driver_scout"]
+
+[tool.setuptools.package-data]
+driver_scout = ["data/*.json"]
