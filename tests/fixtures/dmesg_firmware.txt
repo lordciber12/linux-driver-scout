@@ -1,0 +1,5 @@
+[    5.101] iwlwifi 0000:00:14.3: Direct firmware load for iwlwifi-so-a0-gf-a0-72.ucode failed with error -2
+[    5.102] iwlwifi 0000:00:14.3: no suitable firmware found!
+[    5.300] ath9k_htc 1-2:1.0: firmware: failed to load htc_9271.fw (-2)
+[    6.000] wlp0s20f3: new MAC aa:bb:cc:dd:ee:ff on synthbox
+[    6.100] usb 1-2: unrelated message
