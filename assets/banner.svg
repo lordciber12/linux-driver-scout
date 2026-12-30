@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="Linux Driver Scout banner">
+  <title>Linux Driver Scout</title>
+  <defs>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient>
+  </defs>
+  <rect width="1200" height="300" fill="#0d1117"/>
+  <rect x="0" y="292" width="1200" height="8" fill="url(#bar)"/>
+  <g transform="translate(70 62) scale(1.5)">
+  <g id="mark">
+    <g stroke="#8b5cf6" stroke-width="5" stroke-linecap="round">
+      <path d="M36 8v14M56 8v14M76 8v14M96 8v14M36 106v14M56 106v14M76 106v14M96 106v14M8 36h14M8 56h14M8 76h14M8 96h14M106 36h14M106 56h14M106 76h14M106 96h14"/>
+    </g>
+    <rect x="22" y="22" width="84" height="84" rx="12" fill="#161b22" stroke="#8b5cf6" stroke-width="6"/>
+    <rect x="42" y="42" width="44" height="44" rx="6" fill="#241a45" stroke="#5b3fb5" stroke-width="2"/>
+    <circle cx="74" cy="70" r="26" fill="#0d1117" fill-opacity="0.55" stroke="#22d3ee" stroke-width="9"/>
+    <path d="M93 90l22 22" stroke="#22d3ee" stroke-width="11" stroke-linecap="round"/>
+    <path d="M62 62l8 8 14-16" fill="none" stroke="#3fb950" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  </g>
+  <text x="300" y="148" font-family="Helvetica, Arial, sans-serif" font-size="76" font-weight="700" fill="#e6edf3">Linux Driver <tspan fill="#22d3ee">Scout</tspan></text>
+  <text x="302" y="196" font-family="Helvetica, Arial, sans-serif" font-size="30" fill="#8b949e">Read-only hardware and driver inventory, with evidence.</text>
+  <text x="302" y="238" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#8b5cf6">Inventario de hardware y drivers, solo lectura, con evidencias.</text>
+</svg>
